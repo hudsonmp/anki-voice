@@ -4,3 +4,4 @@ __pycache__/
 .vercel/
 .env*
 .vercel
+public/background.jpg

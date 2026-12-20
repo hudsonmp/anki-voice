@@ -32,7 +32,7 @@ def _base_url(request: Request) -> str:
 
 # Photos live in public/ (Vercel serves that folder as static files). Set these to the
 # file names once the photos are added; None shows the drawn fallback.
-HERO_PHOTO: str | None = None  # e.g. "/background.jpg"
+HERO_PHOTO: str | None = "/background.jpg"
 PORTRAIT_PHOTO: str | None = None  # e.g. "/linglong.jpg"
 
 PORTRAIT_FALLBACK = (
@@ -52,6 +52,7 @@ def _render_page() -> str:
         PAGE.replace("{{PROMPT}}", html.escape(INSTRUCTIONS))
         .replace("{{HERO_BG}}", f'url("{HERO_PHOTO}")' if HERO_PHOTO else "none")
         .replace("{{PORTRAIT}}", portrait)
+        .replace("{{HERO_CLASS}}", "photo" if HERO_PHOTO else "")
     )
 
 
@@ -99,6 +100,15 @@ async def mcp(token: str, request: Request):
 def mcp_no_stream(token: str):
     # Stateless server: no SSE stream, no sessions to delete.
     return Response(status_code=405, headers={"Allow": "POST"})
+
+
+@app.get("/{name}.jpg")
+def public_jpg(name: str):
+    # Vercel serves public/ from its CDN; this route only matters for local runs.
+    from pathlib import Path
+    from fastapi.responses import FileResponse
+    f = Path(__file__).parent / "public" / f"{Path(name).name}.jpg"
+    return FileResponse(f) if f.is_file() else Response(status_code=404)
 
 
 @app.get("/api/health")

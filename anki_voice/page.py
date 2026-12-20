@@ -38,6 +38,13 @@ PAGE = r"""<!doctype html>
         var(--green) 132px 176px, var(--blue) 176px 220px, var(--purple) 220px 264px);
     background-size:cover, auto; background-position:center 20%, 0 0;
   }
+  .hero .top { display:flex; flex-direction:column; align-items:center; gap:14px; }
+  /* photo mode: rainbow band on top, photo below it so the face sits between headline and polaroid */
+  .hero.photo { justify-content:space-between; padding-bottom:92px;
+    background-size:auto 100%, auto; background-position:center top 21svh, 0 0; background-repeat:no-repeat, repeat; }
+  .hero.photo h1.name { font-size:clamp(56px, min(19vw, 13svh), 168px); }
+  .hero.photo .polaroid { width:min(34vw, 170px); }
+  @media (min-width:900px) { .hero.photo .duo { max-width:900px; justify-content:space-between; } }
   .tag {
     background:var(--paper); border:3px solid var(--ink); border-radius:999px; padding:6px 16px;
     font-weight:700; font-size:15px; transform:rotate(-3deg); box-shadow:4px 4px 0 var(--ink);
@@ -143,9 +150,11 @@ PAGE = r"""<!doctype html>
 </style>
 </head>
 <body>
-<header class="hero">
+<header class="hero {{HERO_CLASS}}">
+  <div class="top">
   <div class="tag">voice flashcards, but rude</div>
   <h1 class="name" aria-label="Linglong"><span>L</span><span>i</span><span>n</span><span>g</span><span>l</span><span>o</span><span>n</span><span>g</span></h1>
+  </div>
   <div class="duo">
     {{PORTRAIT}}
     <button class="bubble" id="bubble" type="button" aria-live="polite">
@@ -153,7 +162,6 @@ PAGE = r"""<!doctype html>
       <small>tap for more wisdom</small>
     </button>
   </div>
-  <p class="pitch">Say your Anki answers out loud. He grades you, rates the card, and your phone app stays in sync.</p>
   <a class="down" href="#setup">Sign up
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
@@ -162,7 +170,7 @@ PAGE = r"""<!doctype html>
 <main class="setup" id="setup">
   <div class="wrap">
     <h2>Set up in 3 minutes</h2>
-    <p class="lede">Works with ChatGPT or Claude. Pick yours; the steps below change to match.</p>
+    <p class="lede">Say your Anki answers out loud. He grades you, rates the card, and your phone app stays in sync. Works with ChatGPT or Claude: pick yours and the steps change to match.</p>
 
     <div class="toggle" role="radiogroup" aria-label="Which assistant do you use?">
       <input type="radio" name="app" id="pick-chatgpt" value="chatgpt" checked><label for="pick-chatgpt">ChatGPT</label>
