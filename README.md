@@ -1,6 +1,6 @@
 # Linglong: voice Anki review in ChatGPT
 
-Review your Anki cards out loud with ChatGPT voice on your phone. Ratings sync to AnkiWeb, so AnkiMobile, AnkiDroid and desktop Anki stay current. No computer needs to be on, and there's no database.
+Review your Anki cards out loud with ChatGPT or Claude on your phone. Ratings sync to AnkiWeb, so AnkiMobile, AnkiDroid and desktop Anki stay current. No computer needs to be on, and there's no database.
 
 ```
 ChatGPT voice ──MCP──▶ this server (Vercel) ──Anki's own sync code──▶ AnkiWeb ◀── your phone / computer

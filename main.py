@@ -30,9 +30,34 @@ def _base_url(request: Request) -> str:
     return f"{proto}://{host}"
 
 
+# Photos live in public/ (Vercel serves that folder as static files). Set these to the
+# file names once the photos are added; None shows the drawn fallback.
+HERO_PHOTO: str | None = None  # e.g. "/background.jpg"
+PORTRAIT_PHOTO: str | None = None  # e.g. "/linglong.jpg"
+
+PORTRAIT_FALLBACK = (
+    '<figure class="polaroid"><div class="fallback">Out on a nap.<br>Back at a 5.</div>'
+    "<figcaption>Linglong, probably</figcaption></figure>"
+)
+
+
+def _render_page() -> str:
+    portrait = (
+        f'<figure class="polaroid"><img src="{PORTRAIT_PHOTO}" alt="Ling Long">'
+        "<figcaption>Linglong</figcaption></figure>"
+        if PORTRAIT_PHOTO
+        else PORTRAIT_FALLBACK
+    )
+    return (
+        PAGE.replace("{{PROMPT}}", html.escape(INSTRUCTIONS))
+        .replace("{{HERO_BG}}", f'url("{HERO_PHOTO}")' if HERO_PHOTO else "none")
+        .replace("{{PORTRAIT}}", portrait)
+    )
+
+
 @app.get("/", response_class=HTMLResponse)
 def setup_page() -> str:
-    return PAGE.replace("{{PROMPT}}", html.escape(INSTRUCTIONS))
+    return _render_page()
 
 
 class ConnectBody(BaseModel):
