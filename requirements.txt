@@ -1,0 +1,6 @@
+# anki: official PyPI wheel, relabelled for Vercel's glibc 2.34 by scripts/vendor_anki.py
+./vendor/anki-26.11-cp310-abi3-manylinux_2_34_x86_64.whl ; sys_platform == "linux"
+anki==26.11 ; sys_platform != "linux"
+beautifulsoup4>=4.12
+cryptography>=43
+fastapi>=0.115
