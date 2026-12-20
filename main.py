@@ -36,15 +36,14 @@ HERO_PHOTO: str | None = "/background.jpg"
 PORTRAIT_PHOTO: str | None = None  # e.g. "/linglong.jpg"
 
 PORTRAIT_FALLBACK = (
-    '<figure class="polaroid"><div class="fallback">Out on a nap.<br>Back at a 5.</div>'
-    "<figcaption>Linglong, probably</figcaption></figure>"
+    '<div class="portrait"><div class="broken"><span aria-hidden="true">&#128444;&#65039;&#10060;</span>'
+    "<span>linglong.gif<br>(out on a nap, back at a 5)</span></div></div>"
 )
 
 
 def _render_page() -> str:
     portrait = (
-        f'<figure class="polaroid"><img src="{PORTRAIT_PHOTO}" alt="Ling Long">'
-        "<figcaption>Linglong</figcaption></figure>"
+        f'<div class="portrait"><img src="{PORTRAIT_PHOTO}" alt="Ling Long"></div>'
         if PORTRAIT_PHOTO
         else PORTRAIT_FALLBACK
     )
